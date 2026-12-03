@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.23.11](https://github.com/UI5/linter/compare/v1.23.10...v1.23.11) (2026-12-03)
+
+
+### Dependencies
+
+* Bump @ui5/project from 4.0.19 to 4.1.0 in the npm group ([0c40c6a](https://github.com/UI5/linter/commit/0c40c6abf6748287397d73488705238b125688b0))
+
 ## [1.23.10](https://github.com/UI5/linter/compare/v1.23.9...v1.23.10) (2026-11-18)
 
 
