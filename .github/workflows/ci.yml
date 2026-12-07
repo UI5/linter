@@ -51,4 +51,4 @@ jobs:
       run: npm run build-test
 
     - name: Run unit tests
-      run: npm run unit
+      run: npm run coverage
