@@ -8,7 +8,6 @@
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.1%20adopted-ff69b4.svg)](https://github.com/UI5/linter?tab=coc-ov-file#readme)
 [![REUSE status](https://api.reuse.software/badge/github.com/UI5/linter)](https://api.reuse.software/info/github.com/UI5/linter)
 [![npm Package Version](https://badge.fury.io/js/%40ui5%2Flinter.svg)](https://www.npmjs.com/package/@ui5/linter)
-[![Coverage Status](https://coveralls.io/repos/github/UI5/linter/badge.svg)](https://coveralls.io/github/UI5/linter)
 
 - [UI5 Linter](#ui5-linter)
 	- [Description](#description)
