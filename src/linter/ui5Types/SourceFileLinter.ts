@@ -339,8 +339,19 @@ export default class SourceFileLinter {
 			if (ts.isIdentifier(rendererMember.initializer)) {
 				const {symbol} = this.checker.getTypeAtLocation(rendererMember);
 
-				const originalDeclarations = symbol?.getDeclarations()?.filter((decl) =>
+				let originalDeclarations = symbol?.getDeclarations()?.filter((decl) =>
 					!decl.getSourceFile().isDeclarationFile);
+
+				if (!originalDeclarations?.length) {
+					// The type might not have a symbol, e.g. when the renderer is created
+					// via Renderer.extend(BaseRenderer). Fall back to the variable the identifier points to.
+					let variableSymbol = this.checker.getSymbolAtLocation(rendererMember.initializer);
+					if (variableSymbol && variableSymbol.flags & ts.SymbolFlags.Alias) {
+						variableSymbol = this.checker.getAliasedSymbol(variableSymbol);
+					}
+					originalDeclarations = variableSymbol?.getDeclarations()?.filter((decl) =>
+						!decl.getSourceFile().isDeclarationFile && ts.isVariableDeclaration(decl));
+				}
 
 				// If the original raw render file is available, we can analyze it directly
 				originalDeclarations?.forEach((declaration) => this.analyzeControlRendererInternals(declaration));
@@ -370,7 +381,10 @@ export default class SourceFileLinter {
 			// const myControlRenderer = {}
 			// const myControlRenderer.apiVersion = 2;
 			let rendererObjectName = null;
-			if ((ts.isPropertyAssignment(potentialApiVersionNode.parent) ||
+			if (ts.isVariableDeclaration(potentialApiVersionNode) && ts.isIdentifier(potentialApiVersionNode.name)) {
+				// const myControlRenderer = Renderer.extend(BaseRenderer);
+				rendererObjectName = potentialApiVersionNode.name.text;
+			} else if ((ts.isPropertyAssignment(potentialApiVersionNode.parent) ||
 				ts.isPropertyDeclaration(potentialApiVersionNode.parent) ||
 				ts.isVariableDeclaration(potentialApiVersionNode.parent)) &&
 				ts.isIdentifier(potentialApiVersionNode.parent.name)) {
