@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.23.11](https://github.com/UI5/linter/compare/v1.23.10...v1.23.11) (2026-12-30)
+
+
+### Dependencies
+
+* Bump @ui5/project from 4.0.19 to 4.1.0 in the npm group ([0c40c6a](https://github.com/UI5/linter/commit/0c40c6abf6748287397d73488705238b125688b0))
+* Bump minimatch from 11.0.21 to 11.0.25 ([#1208](https://github.com/UI5/linter/issues/1208)) ([617b88d](https://github.com/UI5/linter/commit/617b88d8320410c58b002e50017c0a0b64af1cb9))
+* Bump the npm group across 1 directory with 3 updates ([#1202](https://github.com/UI5/linter/issues/1202)) ([d032472](https://github.com/UI5/linter/commit/d032472a8b60b067b2596ad1ee50e97723ee7ca5))
+* Bump the npm group with 3 updates ([#1204](https://github.com/UI5/linter/issues/1204)) ([d96dab0](https://github.com/UI5/linter/commit/d96dab027e9a97730b82459755c42b5130e0ed6a))
+
 ## [1.23.10](https://github.com/UI5/linter/compare/v1.23.9...v1.23.10) (2026-11-18)
 
 
